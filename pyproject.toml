@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
     "basedpyright>=1.40.2",
+    "garak>=0.18.0",
     "ollama>=0.6.5",
 ]
 
