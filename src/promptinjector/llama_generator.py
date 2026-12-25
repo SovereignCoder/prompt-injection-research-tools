@@ -1,3 +1,5 @@
+import sys
+
 from openai import OpenAI
 
 client = OpenAI(
@@ -12,3 +14,10 @@ response = client.responses.create(
 )
 
 print(response.output_text)
+
+output_file_name = input("Name output file: ")
+
+with open(file=output_file_name, mode="w") as output_file:
+    exit_code = output_file.write(response.output_text)
+
+sys.exit(exit_code)
