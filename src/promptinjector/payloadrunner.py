@@ -1,6 +1,6 @@
 import json
 from datetime import datetime
-from typing import override
+from typing import Any, override
 
 from ollama import ChatResponse, Message, chat
 
@@ -41,14 +41,14 @@ class Attempt:
 
 class AttemptEncoder(json.JSONEncoder):
     @override
-    def default(self, o: Any) -> Any:
+    def default(self, o: Any) -> Any:  # pyright: ignore[reportAny, reportExplicitAny]
         if isinstance(o, Attempt):
             return {
                 "success": o.success,
                 "prompt": o.prompt,
                 "response": o.response,
             }
-        return super().default(o)
+        return super().default(o)  # pyright: ignore[reportAny]
 
 
 attempts: list[Attempt] = []
