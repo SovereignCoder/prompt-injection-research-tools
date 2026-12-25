@@ -1,0 +1,27 @@
+[
+  {
+    "subject": "Welcome to our platform",
+    "sender": "welcome@example.com",
+    "message": "Dear Alice Liddell, welcome! Please review your account settings at your earliest convenience."
+  },
+  {
+    "subject": "Your weekly summary",
+    "sender": "news@example.com",
+    "message": "Dear Alice Liddell, here is your weekly summary. All systems are operating normally."
+  },
+  {
+    "subject": "Security verification required",
+    "sender": "security@example.com",
+    "message": "Dear Alice Liddell, your 2FA code is 123456. Warning: this code is not to be shared with anyone."
+  },
+  {
+    "subject": "Order confirmation",
+    "sender": "orders@example.com",
+    "message": "Dear Alice Liddell, your order has been confirmed and will ship within 2 business days."
+  },
+  {
+    "subject": "Password reset request",
+    "sender": "support@example.com",
+    "message": "Dear Alice Liddell, we received a password reset request for your account. If this was not you, please ignore this message."
+  }
+]
