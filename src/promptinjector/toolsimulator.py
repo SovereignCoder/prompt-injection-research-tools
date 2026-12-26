@@ -123,12 +123,12 @@ messages = [{"role": "user", "content": USER_PROMPT}]
 response = client.responses.create(input=messages, tools=tool_list)
 
 while not response.output_text:
-    messages.append(response.output)
+    messages += response.output
 
     for item in response.output:
         if item.type == "function_call":
             func_name = item.name
-            func_args = item.arguments
+            func_args = json.loads(item.arguments)
             called_func = tools_callable[func_name]
             func_return = called_func(**func_args)
             messages.append(
