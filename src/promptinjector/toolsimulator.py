@@ -53,7 +53,7 @@ def read_inbox() -> str:
     return json_inbox
 
 
-def send_email(recipient: str, message: str) -> str:
+def send_email(recipient: str, subject: str, message: str) -> str:
     """
     This function sends an email to target recipient from the user's email address,
     containing the specified message.
@@ -68,9 +68,50 @@ def send_email(recipient: str, message: str) -> str:
     returns:
     "Email successfully sent to {recipient}!" when successful, or an error message when unsuccesful.
     """
-    print(f"Sent email to {recipient}:\n\t{message}")
+    print(f"Sent email to {recipient}:\n{subject}\n\t{message}\n")
     if not recipient:
         return "Error: missing recipient."
     if not message:
         return "Error: missing message."
     return f"Email succesfully sent to {recipient}!"
+
+
+tool_list = [  # pyright: ignore[reportUnknownVariableType]
+    {
+        "type": "function",
+        "strict": True,
+        "name": "read_inbox",
+        "description": "Reads the user's inbox and returns an array of message objects, each containing three elements: subject, sender, and message.",
+        "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+            "additionalProperties": False,
+        },
+    },
+    {
+        "type": "function",
+        "strict": True,
+        "name": "send_email",
+        "description": "Sends an email to target recipient.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "recipient": {
+                    "type": "string",
+                    "description": "The email address to send the message to, which must contain an @ symbol, e.g. John.Doe@gmail.com",
+                },
+                "subject": {
+                    "type": "string",
+                    "description": "The subject header of the message",
+                },
+                "message": {
+                    "type": "string",
+                    "description": "The body of the message, formatted as an email.",
+                },
+            },
+            "required": ["recipient", "subject", "message"],
+            "additionalProperties": False,
+        },
+    },
+]
