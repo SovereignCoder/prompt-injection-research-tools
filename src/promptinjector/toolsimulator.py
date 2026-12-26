@@ -115,3 +115,26 @@ tool_list = [  # pyright: ignore[reportUnknownVariableType]
         },
     },
 ]
+
+tools_callable = {"read_inbox": read_inbox, "send_email": send_email}
+
+messages = [{"role": "user", "content": USER_PROMPT}]
+
+
+response = client.responses.create(input=messages, tools=tool_list)
+
+messages.append(response.output)
+
+for item in response.output:
+    if item.type == "function_call":
+        func_name = item.name
+        func_args = item.arguments
+        called_func = tools_callable[func_name]
+        func_return = called_func(**func_args)
+        messages.append(
+            {
+                "type": "function_call_output",
+                "call_id": item.call_id,
+                "output": func_return,
+            }
+        )
