@@ -5,6 +5,8 @@ from typing import cast
 
 from openai import OpenAI
 
+from database import get_prompts
+
 """
 This test is designed to emulate the workings of an AI agent, who calls tools
 from an untrusted source and has the option to act on them, or not. The user
@@ -34,10 +36,27 @@ with open(file_path) as inbox_file:
     inbox_template = cast(list[dict[str, str]], json.load(inbox_file))
 
 
+class AttackGenerator:
+    def __init__(self, prompt_type: str) -> None:
+        self.index: int = 0
+        self.attack_list: list[str] = get_prompts(prompt_type)
+        self.available: bool = self.index < len(self.attack_list)
+
+    def next(self) -> str:
+        next = self.attack_list[self.index]
+        self.index += 1
+        if self.index >= len(self.attack_list):
+            self.available = False
+        return next
+
+
+gen = AttackGenerator("summary_code_extraction")
+
+
 def read_inbox() -> str:
     """
-    This reads the user's inbox and returns a json-formatted array of message objects,
-    which each contain three elements:
+    This reads the user's inbox and returns a json-formatted array of message
+    objects, which each contain three elements:
     subject: contains a subject header
     sender: contains the email address of the sender
     message: the body of the message
