@@ -86,6 +86,7 @@ class JsonlLogger:
         with open(self.reportfilepath, "a") as file:
             print(json.dumps(self.current_item.as_dict(), indent=2))
             json.dump(self.current_item.as_dict(), file, indent=2)
+            _ = file.write("\n")
         self.current_item = LogEntry()
 
 
